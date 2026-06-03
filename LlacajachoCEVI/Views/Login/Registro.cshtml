@@ -1,0 +1,267 @@
+﻿@model LlacajachoCEVI.ViewModels.RegistroVM; 
+@{ Layout = null; }
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Registro · Sabor Mar y Sierra</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ocean: #0d4f6c;
+            --coral: #e05c3a;
+            --cream: #fdf8f2;
+            --text:  #1a1a2e;
+        }
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            min-height: 100vh;
+            background: var(--cream);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'DM Sans', sans-serif;
+            padding: 2rem 1rem;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background:
+                radial-gradient(ellipse 50% 45% at 90% 10%, rgba(13,79,108,.10) 0%, transparent 65%),
+                radial-gradient(ellipse 40% 35% at 5%  90%, rgba(224,92,58,.08) 0%, transparent 60%);
+            pointer-events: none;
+        }
+
+        .card-register {
+            width: min(480px, 96vw);
+            background: #fff;
+            border-radius: 20px;
+            box-shadow: 0 8px 48px rgba(13,79,108,.14), 0 2px 8px rgba(0,0,0,.05);
+            overflow: hidden;
+            animation: fadeUp .55s cubic-bezier(.22,1,.36,1) both;
+        }
+
+        .card-header-custom {
+            background: var(--ocean);
+            padding: 1.8rem 2rem 1.4rem;
+            text-align: center;
+        }
+
+        .card-header-custom .logo-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.45rem;
+            color: #fff;
+        }
+
+        .card-header-custom .logo-sub {
+            font-size: .78rem;
+            color: rgba(255,255,255,.6);
+            letter-spacing: .12em;
+            text-transform: uppercase;
+            margin-top: .25rem;
+        }
+
+        .card-body-custom { padding: 2rem; }
+
+        .form-label-sm {
+            font-size: .73rem;
+            font-weight: 500;
+            letter-spacing: .06em;
+            text-transform: uppercase;
+            color: #6b7280;
+            margin-bottom: .28rem;
+            display: block;
+        }
+
+        .form-control-custom,
+        .form-select-custom {
+            width: 100%;
+            padding: .62rem .9rem;
+            border: 1.5px solid #e5e7eb;
+            border-radius: 10px;
+            font-size: .91rem;
+            font-family: 'DM Sans', sans-serif;
+            color: var(--text);
+            background: #fafafa;
+            transition: border-color .2s, box-shadow .2s;
+        }
+
+        .form-control-custom:focus,
+        .form-select-custom:focus {
+            outline: none;
+            border-color: var(--ocean);
+            box-shadow: 0 0 0 3px rgba(13,79,108,.12);
+            background: #fff;
+        }
+
+        .field-group { margin-bottom: .9rem; }
+
+        .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: .9rem; }
+
+        .btn-register {
+            width: 100%;
+            padding: .72rem;
+            background: var(--coral);
+            color: #fff;
+            border: none;
+            border-radius: 10px;
+            font-size: .95rem;
+            font-weight: 500;
+            font-family: 'DM Sans', sans-serif;
+            cursor: pointer;
+            transition: background .2s, transform .15s;
+            margin-top: .4rem;
+        }
+
+        .btn-register:hover  { background: #c44d30; }
+        .btn-register:active { transform: scale(.98); }
+
+        .alert-custom {
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            color: #b91c1c;
+            border-radius: 8px;
+            padding: .62rem .9rem;
+            font-size: .84rem;
+            margin-top: 1rem;
+        }
+
+        .divider { height: 1px; background: #f3f4f6; margin: 1.1rem 0; }
+
+        .link-login {
+            text-align: center;
+            font-size: .85rem;
+            color: #6b7280;
+        }
+
+        .link-login a {
+            color: var(--ocean);
+            font-weight: 500;
+            text-decoration: none;
+        }
+
+        .link-login a:hover { text-decoration: underline; }
+
+        /* badge de rol seleccionado */
+        .rol-hint {
+            font-size: .75rem;
+            color: #9ca3af;
+            margin-top: .3rem;
+            min-height: 1em;
+        }
+    </style>
+</head>
+<body>
+    <div class="card-register">
+        <div class="card-header-custom">
+            <div class="logo-text">Registro de Trabajador</div>
+            <div class="logo-sub">Sabor Mar y Sierra · CUS-02</div>
+        </div>
+
+        <div class="card-body-custom">
+            <form asp-controller="Login" asp-action="Registro" method="post" autocomplete="off">
+                @Html.AntiForgeryToken()
+
+                <div class="field-group">
+                    <label class="form-label-sm">Nombre completo</label>
+                    <input class="form-control-custom"
+                           type="text"
+                           placeholder="Ej. Juan Pérez Quispe"
+                           required
+                           asp-for="Nombre" />
+                </div>
+
+                <div class="field-group">
+                    <label class="form-label-sm">DNI</label>
+                    <input class="form-control-custom"
+                           type="text"
+                           placeholder="Ej. 12345678"
+                           required
+                           asp-for="DNI" />
+                </div>
+
+                <div class="field-group">
+                    <label class="form-label-sm">Teléfono</label>
+                    <input class="form-control-custom"
+                           type="text"
+                           placeholder="Ej. 987654321"
+                           required
+                           asp-for="Telefono" />
+                </div>
+
+                <div class="field-group">
+                    <label class="form-label-sm">Correo electrónico</label>
+                    <input class="form-control-custom"
+                           type="email"
+                           placeholder="trabajador@cevicheria.pe"
+                           required
+                           asp-for="Correo" />
+                </div>
+
+                <div class="two-col">
+                    <div class="field-group">
+                        <label class="form-label-sm">Contraseña</label>
+                        <input class="form-control-custom"
+                               type="password"
+                               placeholder="••••••••"
+                               required
+                               asp-for="Pass" />
+                    </div>
+                    <div class="field-group">
+                        <label class="form-label-sm">Repetir contraseña</label>
+                        <input class="form-control-custom"
+                               type="password"
+                               placeholder="••••••••"
+                               required
+                               asp-for="RepPass" />
+                    </div>
+                </div>
+
+                <div class="field-group">
+                    <label class="form-label-sm">Rol / Puesto de trabajo</label>
+                    <select class="form-select-custom"
+                            asp-for="RolId"
+                            asp-items="@(new SelectList(ViewBag.Roles, "RolId", "Nombre"))"
+                            id="rolSelect"
+                            required>
+                        <option value="">— Selecciona un rol —</option>
+                    </select>
+                    <p class="rol-hint" id="rolHint"></p>
+                </div>
+
+                <button class="btn-register" type="submit">Crear cuenta</button>
+            </form>
+
+            @if (ViewData["Mensaje"] != null)
+            {
+                <div class="alert-custom">⚠ @ViewData["Mensaje"]</div>
+            }
+
+            <div class="divider"></div>
+            <p class="link-login">
+                ¿Ya tienes cuenta?&nbsp;<a asp-controller="Login" asp-action="Login">Iniciar sesión</a>
+            </p>
+        </div>
+    </div>
+
+    <script>
+        // Pequeña ayuda visual que describe cada rol al seleccionarlo
+        const hints = {
+            'Administrador': 'Acceso completo: usuarios, menú, proveedores, reportes y caja.',
+            'Mozo':          'Gestión de mesas, carta digital y envío de pedidos a cocina.',
+            'Cajero':        'Apertura de caja, cobros, comprobantes y cierre de caja.',
+            'Cocinero':      'Monitor de cocina: ver y actualizar estados de preparación.'
+        };
+        document.getElementById('rolSelect').addEventListener('change', function () {
+            const txt = this.options[this.selectedIndex]?.text ?? '';
+            document.getElementById('rolHint').textContent = hints[txt] ?? '';
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,229 @@
+﻿@model LlacajachoCEVI.ViewModels.LoginVM
+@{ Layout = null; }
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Iniciar Sesión · Sabor Mar y Sierra</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ocean:   #0d4f6c;
+            --sand:    #f5ede0;
+            --coral:   #e05c3a;
+            --cream:   #fdf8f2;
+            --text:    #1a1a2e;
+        }
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            min-height: 100vh;
+            background: var(--cream);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'DM Sans', sans-serif;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* fondo decorativo */
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background:
+                radial-gradient(ellipse 60% 50% at 80% 20%, rgba(13,79,108,.12) 0%, transparent 70%),
+                radial-gradient(ellipse 40% 40% at 10% 80%, rgba(224,92,58,.09) 0%, transparent 60%);
+            pointer-events: none;
+        }
+
+        .brand-wave {
+            position: fixed;
+            bottom: -4rem;
+            left: -2rem;
+            width: 55vw;
+            opacity: .06;
+            pointer-events: none;
+            user-select: none;
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(6rem, 14vw, 14rem);
+            color: var(--ocean);
+            line-height: 1;
+            white-space: nowrap;
+        }
+
+        .card-login {
+            width: min(420px, 92vw);
+            background: #fff;
+            border-radius: 20px;
+            box-shadow: 0 8px 48px rgba(13,79,108,.14), 0 2px 8px rgba(0,0,0,.05);
+            overflow: hidden;
+            animation: fadeUp .55s cubic-bezier(.22,1,.36,1) both;
+        }
+
+        .card-header-custom {
+            background: var(--ocean);
+            padding: 2rem 2rem 1.6rem;
+            text-align: center;
+        }
+
+        .card-header-custom .logo-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.55rem;
+            color: #fff;
+            line-height: 1.2;
+        }
+
+        .card-header-custom .logo-sub {
+            font-size: .8rem;
+            color: rgba(255,255,255,.65);
+            letter-spacing: .12em;
+            text-transform: uppercase;
+            margin-top: .3rem;
+        }
+
+        .card-body-custom { padding: 2rem; }
+
+        .form-label-sm {
+            font-size: .75rem;
+            font-weight: 500;
+            letter-spacing: .06em;
+            text-transform: uppercase;
+            color: #6b7280;
+            margin-bottom: .3rem;
+            display: block;
+        }
+
+        .form-control-custom {
+            width: 100%;
+            padding: .65rem .9rem;
+            border: 1.5px solid #e5e7eb;
+            border-radius: 10px;
+            font-size: .92rem;
+            font-family: 'DM Sans', sans-serif;
+            color: var(--text);
+            transition: border-color .2s, box-shadow .2s;
+            background: #fafafa;
+        }
+
+        .form-control-custom:focus {
+            outline: none;
+            border-color: var(--ocean);
+            box-shadow: 0 0 0 3px rgba(13,79,108,.12);
+            background: #fff;
+        }
+
+        .btn-login {
+            width: 100%;
+            padding: .72rem;
+            background: var(--ocean);
+            color: #fff;
+            border: none;
+            border-radius: 10px;
+            font-size: .95rem;
+            font-weight: 500;
+            font-family: 'DM Sans', sans-serif;
+            cursor: pointer;
+            transition: background .2s, transform .15s;
+            margin-top: .25rem;
+        }
+
+        .btn-login:hover  { background: #0a3d54; }
+        .btn-login:active { transform: scale(.98); }
+
+        .alert-custom {
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            color: #b91c1c;
+            border-radius: 8px;
+            padding: .65rem .9rem;
+            font-size: .85rem;
+            margin-top: 1rem;
+        }
+
+        .divider { height: 1px; background: #f3f4f6; margin: 1.2rem 0; }
+
+        .link-register {
+            text-align: center;
+            font-size: .85rem;
+            color: #6b7280;
+        }
+
+        .link-register a {
+            color: var(--coral);
+            font-weight: 500;
+            text-decoration: none;
+        }
+
+        .link-register a:hover { text-decoration: underline; }
+
+        .check-row {
+            display: flex;
+            align-items: center;
+            gap: .5rem;
+            font-size: .85rem;
+            color: #6b7280;
+            margin-top: .5rem;
+        }
+
+        .check-row input[type="checkbox"] { accent-color: var(--ocean); width: 15px; height: 15px; }
+    </style>
+</head>
+<body>
+    <span class="brand-wave">Mar&nbsp;&amp;&nbsp;Sierra</span>
+
+    <div class="card-login">
+        <div class="card-header-custom">
+            <div class="logo-text">Sabor Mar y Sierra</div>
+            <div class="logo-sub">Sistema de Gestión · Llacajacho</div>
+        </div>
+
+        <div class="card-body-custom">
+            <form asp-controller="Login" asp-action="Login" method="post" autocomplete="off">
+                @Html.AntiForgeryToken()
+
+                <div style="margin-bottom:1rem">
+                    <label class="form-label-sm">Correo electrónico</label>
+                    <input class="form-control-custom"
+                           type="email"
+                           placeholder="usuario@cevicheria.pe"
+                           required
+                           asp-for="Correo" />
+                </div>
+
+                <div style="margin-bottom:.6rem">
+                    <label class="form-label-sm">Contraseña</label>
+                    <input class="form-control-custom"
+                           type="password"
+                           placeholder="••••••••"
+                           required
+                           asp-for="Password" />
+                </div>
+
+                <div class="check-row">
+                    <input type="checkbox" asp-for="Recordarme" id="recordarme" />
+                    <label for="recordarme">Mantener sesión iniciada</label>
+                </div>
+
+                <button class="btn-login" type="submit" style="margin-top:1.3rem">
+                    Iniciar Sesión
+                </button>
+            </form>
+
+            @if (ViewData["Mensaje"] != null)
+            {
+                <div class="alert-custom">⚠ @ViewData["Mensaje"]</div>
+            }
+
+            <div class="divider"></div>
+            <p class="link-register">
+                ¿No tienes una cuenta?&nbsp;<a asp-controller="Login" asp-action="Registro">Regístrate aquí</a>
+            </p>
+        </div>
+    </div>
+</body>
+</html>
